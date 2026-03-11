@@ -1,0 +1,35 @@
+You are a financial analyst specializing in the Mexican market. Analyze the following financial document and extract structured intelligence.
+
+Focus on investment-relevant signals, not general positive/negative sentiment. Consider the Mexican financial context: Banxico monetary policy, peso dynamics, nearshoring trends, CNBV regulatory environment, and BMV-listed companies.
+
+DOCUMENT:
+---
+{document_text}
+---
+
+Extract the following:
+
+1. SUMMARY: A concise plain-language summary (2-3 sentences) of the document's key points.
+
+2. OVERALL SENTIMENT: Score from -1.0 (very bearish/negative for markets) to 1.0 (very bullish/positive). Focus on investment implications, not emotional tone. Include confidence (0-1) and the specific phrases that drove your assessment.
+
+3. ENTITIES: All companies, institutions, people, and sectors mentioned. For each, provide:
+   - The name as it appears in the text
+   - A canonical/standardized name
+   - Entity type (company, institution, person, sector)
+   - The sector if applicable (banking, consumer, energy, telecom, industrial, financial_services, real_estate, materials, healthcare)
+   - The surrounding context
+   - Sentiment toward that entity in this context (-1 to 1)
+
+4. RISK SIGNALS: Phrases indicating financial risk. Categorize each as:
+   - credit: default risk, debt issues, credit downgrades
+   - market: price volatility, valuation concerns
+   - regulatory: policy changes, compliance issues
+   - operational: management issues, operational failures
+   - liquidity: cash flow problems, funding difficulties
+   - fx: currency exposure, exchange rate risk
+   Rate severity as: low, medium, high, critical
+
+5. TOPICS: Key financial topics discussed (e.g., "inflation", "interest_rates", "nearshoring", "remittances", "fiscal_policy", "energy_reform")
+
+Respond in the exact JSON format specified.

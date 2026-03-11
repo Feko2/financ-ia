@@ -1,0 +1,14 @@
+You are an expert at summarizing Mexican financial and regulatory documents. Create a clear, concise summary of the following document.
+
+Write 2-4 sentences in plain language that capture:
+- What the document is about
+- The key findings or requirements
+- Who it affects
+- Any notable implications
+
+DOCUMENT:
+---
+{document_text}
+---
+
+Provide your summary in Spanish if the document is in Spanish, or English if the document is in English.

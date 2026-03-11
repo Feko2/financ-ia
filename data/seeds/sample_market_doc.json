@@ -1,0 +1,29 @@
+[
+  {
+    "source": "banxico",
+    "module": "market",
+    "doc_type": "press_release",
+    "title": "Banco de México aumenta la tasa de interés objetivo en 25 puntos base",
+    "raw_text": "La Junta de Gobierno del Banco de México ha decidido aumentar en 25 puntos base el objetivo para la Tasa de Interés Interbancaria a un día a un nivel de 11.25%. Esta decisión se fundamenta en la persistencia de presiones inflacionarias, particularmente en el componente subyacente.\n\nLa inflación general anual se ubicó en 4.65% en la primera quincena del mes, mientras que el componente subyacente se situó en 5.14%. Ambos indicadores se mantienen por encima del objetivo de 3% +/- 1 punto porcentual del banco central.\n\nEl entorno externo continúa presentando riesgos significativos. La Reserva Federal de Estados Unidos mantiene una postura restrictiva, lo que ha generado presiones sobre el tipo de cambio peso-dólar. Las tensiones geopolíticas y la incertidumbre comercial representan riesgos adicionales para la economía mexicana.\n\nNo obstante, la actividad económica muestra señales mixtas. El sector manufacturero se ha beneficiado del fenómeno de nearshoring, con inversión extranjera directa alcanzando niveles históricos. El consumo privado mantiene un crecimiento moderado, apoyado por las remesas familiares que superaron los 5,000 millones de dólares mensuales.\n\nGrupo Financiero Banorte reportó resultados sólidos en el trimestre, con un incremento de 12% en utilidad neta. BBVA México y Citibanamex también mostraron crecimiento en su cartera de crédito, aunque con un ligero aumento en la morosidad del segmento de consumo.\n\nLa Junta de Gobierno seguirá monitoreando las condiciones inflacionarias y está preparada para ajustar la postura monetaria según sea necesario.",
+    "url": "https://www.banxico.org.mx/sample/press-release-2026",
+    "publication_date": "2026-02-15T10:00:00"
+  },
+  {
+    "source": "news",
+    "module": "market",
+    "doc_type": "news_article",
+    "title": "CEMEX enfrenta presión por costos energéticos y tipo de cambio desfavorable",
+    "raw_text": "CEMEX, una de las cementeras más grandes del mundo con sede en Monterrey, reportó una caída del 8% en su utilidad operativa durante el cuarto trimestre, afectada principalmente por el incremento en los costos energéticos y la volatilidad cambiaria.\n\nLa empresa señaló que los precios del gas natural y la electricidad en México aumentaron significativamente, impactando sus márgenes operativos. Adicionalmente, la depreciación del peso frente al dólar incrementó el costo de su deuda denominada en moneda extranjera, que representa aproximadamente el 70% de su deuda total.\n\nFernando González, CEO de CEMEX, indicó que la compañía está implementando un plan de eficiencia energética y evaluando la posibilidad de reestructurar parte de su deuda. 'Estamos comprometidos con reducir nuestra exposición cambiaria y mejorar nuestra posición de liquidez', declaró.\n\nAnalistas de Banorte Casa de Bolsa redujeron su precio objetivo para CEMEX de $12.50 a $10.80 por acción, citando preocupaciones sobre el apalancamiento y los riesgos de ejecución del plan de eficiencia.\n\nLa CNBV ha intensificado la supervisión sobre empresas con alta exposición a deuda en moneda extranjera, en línea con sus disposiciones sobre gestión de riesgos financieros.",
+    "url": "https://www.eleconomista.com.mx/sample/cemex-2026",
+    "publication_date": "2026-02-20T14:30:00"
+  },
+  {
+    "source": "news",
+    "module": "market",
+    "doc_type": "news_article",
+    "title": "Nearshoring impulsa récord en inversión extranjera directa en México",
+    "raw_text": "México registró un nuevo récord en inversión extranjera directa durante 2025, alcanzando 42,300 millones de dólares, un incremento del 18% respecto al año anterior. El fenómeno de nearshoring, impulsado por la reconfiguración de cadenas de suministro globales, ha sido el principal motor de este crecimiento.\n\nLos estados del norte, particularmente Nuevo León, Coahuila y Chihuahua, concentraron el 45% de la nueva inversión. El sector automotriz lideró las entradas de capital, seguido por manufactura avanzada y tecnología.\n\nGrupo Bimbo anunció la expansión de su planta en Querétaro con una inversión de 500 millones de dólares, mientras que FEMSA inauguró un nuevo centro de distribución automatizado en Guadalajara.\n\nEl sector bancario ha respondido positivamente a esta dinámica. Banorte reportó un crecimiento del 20% en créditos corporativos vinculados a proyectos de nearshoring. BBVA México y Santander también incrementaron su exposición al segmento.\n\nSin embargo, expertos advierten sobre riesgos de sobrecalentamiento en ciertos mercados inmobiliarios industriales y la necesidad de mayor inversión en infraestructura energética para sostener el crecimiento industrial.",
+    "url": "https://www.eleconomista.com.mx/sample/nearshoring-2026",
+    "publication_date": "2026-03-01T09:00:00"
+  }
+]
