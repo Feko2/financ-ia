@@ -61,6 +61,7 @@ async def regulatory_overview(db: DbSession):
     upcoming_deadlines = [
         DeadlineEntry(
             obligation_id=r.Obligation.id,
+            document_id=r.Obligation.document_id,
             document_title=r.title,
             obligation_text=r.Obligation.text[:200],
             deadline=r.Obligation.deadline,
@@ -196,6 +197,7 @@ async def list_deadlines(
     return [
         DeadlineEntry(
             obligation_id=r.Obligation.id,
+            document_id=r.Obligation.document_id,
             document_title=r.title,
             obligation_text=r.Obligation.text[:200],
             deadline=r.Obligation.deadline,

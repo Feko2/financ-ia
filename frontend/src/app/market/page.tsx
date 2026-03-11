@@ -1,30 +1,46 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+import { ExternalLink } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { SentimentChart } from "@/components/charts/sentiment-chart";
 import { SectorHeatmap } from "@/components/charts/sector-heatmap";
 import { api } from "@/lib/api";
+import { cn } from "@/lib/utils";
 
 export default function MarketSentimentPage() {
-  const { data: overview } = useQuery({ queryKey: ["market-overview"], queryFn: api.market.overview });
-  const { data: sentiments } = useQuery({ queryKey: ["sentiment-list"], queryFn: () => api.market.sentiment() });
+  const { data: overview } = useQuery({
+    queryKey: ["market-overview"],
+    queryFn: api.market.overview,
+  });
+  const { data: sentiments } = useQuery({
+    queryKey: ["sentiment-list"],
+    queryFn: () => api.market.sentiment(),
+  });
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-4">
       <div>
-        <h1 className="text-3xl font-bold tracking-tight">Market Sentiment</h1>
-        <p className="mt-1 text-muted-foreground">
-          Sentiment analysis from Banxico publications, BMV filings, and financial news.
+        <h1 className="text-2xl font-bold tracking-tight font-headline">
+          Market Sentiment
+        </h1>
+        <p className="text-xs text-muted-foreground mt-0.5">
+          Sentiment analysis from Banxico publications, BMV filings, and
+          financial news.
         </p>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader>
             <CardTitle>Sentiment Over Time</CardTitle>
-            <CardDescription>Aggregated daily sentiment score (-1 to +1)</CardDescription>
           </CardHeader>
           <CardContent>
             <SentimentChart data={overview?.sentiment_timeline ?? []} />
@@ -34,9 +50,8 @@ export default function MarketSentimentPage() {
         <Card>
           <CardHeader>
             <CardTitle>Sector Heatmap</CardTitle>
-            <CardDescription>Average sentiment per sector</CardDescription>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-0">
             <SectorHeatmap data={overview?.sector_heatmap ?? []} />
           </CardContent>
         </Card>
@@ -45,42 +60,80 @@ export default function MarketSentimentPage() {
       <Card>
         <CardHeader>
           <CardTitle>Recent Sentiment Scores</CardTitle>
-          <CardDescription>Per-document sentiment analysis results</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-0">
           {sentiments && sentiments.length > 0 ? (
             <div className="overflow-x-auto">
-              <table className="w-full text-sm">
+              <table className="w-full text-xs">
                 <thead>
-                  <tr className="border-b text-left text-muted-foreground">
-                    <th className="pb-3 pr-4 font-medium">Document</th>
-                    <th className="pb-3 pr-4 font-medium">Sector</th>
-                    <th className="pb-3 pr-4 font-medium">Score</th>
-                    <th className="pb-3 pr-4 font-medium">Confidence</th>
-                    <th className="pb-3 font-medium">Date</th>
+                  <tr className="border-b border-border text-left">
+                    <th className="px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Document
+                    </th>
+                    <th className="px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Sector
+                    </th>
+                    <th className="px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Score
+                    </th>
+                    <th className="px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Confidence
+                    </th>
+                    <th className="px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                      Date
+                    </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-border">
                   {sentiments.map((s) => (
-                    <tr key={s.id} className="hover:bg-muted/50">
-                      <td className="py-3 pr-4 font-medium">{s.document_title ?? `Doc #${s.document_id}`}</td>
-                      <td className="py-3 pr-4">
+                    <tr
+                      key={s.id}
+                      className="hover:bg-muted/30 transition-colors"
+                    >
+                      <td className="px-4 py-2.5">
+                        <Link
+                          href={`/documents/${s.document_id}`}
+                          className="font-medium text-foreground hover:text-primary hover:underline inline-flex items-center gap-1"
+                        >
+                          {s.document_title ?? `Doc #${s.document_id}`}
+                          <ExternalLink className="h-2.5 w-2.5 text-muted-foreground" />
+                        </Link>
+                      </td>
+                      <td className="px-4 py-2.5">
                         {s.sector ? (
-                          <Badge variant="secondary" className="capitalize">
+                          <Badge
+                            variant="secondary"
+                            className="capitalize text-[10px] px-1.5 py-0"
+                          >
                             {s.sector.replace(/_/g, " ")}
                           </Badge>
                         ) : (
-                          "—"
+                          <span className="text-muted-foreground">—</span>
                         )}
                       </td>
-                      <td className="py-3 pr-4">
-                        <span className={s.score > 0 ? "text-emerald-600 font-semibold" : "text-red-600 font-semibold"}>
+                      <td className="px-4 py-2.5">
+                        <span
+                          className={cn(
+                            "font-bold font-data",
+                            s.score > 0
+                              ? "text-positive"
+                              : s.score < 0
+                                ? "text-negative"
+                                : "text-muted-foreground"
+                          )}
+                        >
+                          {s.score >= 0 ? "+" : ""}
                           {s.score.toFixed(3)}
                         </span>
                       </td>
-                      <td className="py-3 pr-4 text-muted-foreground">{(s.confidence * 100).toFixed(0)}%</td>
-                      <td className="py-3 text-muted-foreground">
-                        {new Date(s.created_at).toLocaleDateString()}
+                      <td className="px-4 py-2.5 text-muted-foreground font-data">
+                        {(s.confidence * 100).toFixed(0)}%
+                      </td>
+                      <td className="px-4 py-2.5 text-muted-foreground font-data">
+                        {new Date(s.created_at).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                        })}
                       </td>
                     </tr>
                   ))}
@@ -88,7 +141,9 @@ export default function MarketSentimentPage() {
               </table>
             </div>
           ) : (
-            <p className="text-sm text-muted-foreground">No sentiment data yet. Ingest documents to begin analysis.</p>
+            <p className="px-4 py-8 text-center text-xs text-muted-foreground">
+              No sentiment data yet. Ingest documents to begin analysis.
+            </p>
           )}
         </CardContent>
       </Card>

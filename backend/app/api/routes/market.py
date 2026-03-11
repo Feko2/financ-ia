@@ -185,6 +185,36 @@ async def list_entities(
     ]
 
 
+@router.get("/entities/{entity_id}/mentions", response_model=list[EntityMentionResponse])
+async def list_entity_mentions(
+    db: DbSession,
+    entity_id: int,
+    limit: int = Query(50, ge=1, le=200),
+):
+    query = (
+        select(EntityMention, Entity.name, Entity.entity_type, Document.title)
+        .join(Entity, EntityMention.entity_id == Entity.id)
+        .join(Document, EntityMention.document_id == Document.id)
+        .where(EntityMention.entity_id == entity_id)
+        .order_by(EntityMention.created_at.desc())
+        .limit(limit)
+    )
+    result = (await db.execute(query)).all()
+    return [
+        EntityMentionResponse(
+            id=r.EntityMention.id,
+            document_id=r.EntityMention.document_id,
+            entity_name=r.name,
+            entity_type=r.entity_type.value if hasattr(r.entity_type, "value") else r.entity_type,
+            document_title=r.title,
+            context_snippet=r.EntityMention.context_snippet,
+            sentiment_score=r.EntityMention.sentiment_score,
+            created_at=r.EntityMention.created_at,
+        )
+        for r in result
+    ]
+
+
 @router.get("/risks", response_model=list[RiskSignalResponse])
 async def list_risk_signals(
     db: DbSession,

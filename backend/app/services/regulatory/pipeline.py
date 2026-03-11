@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from app.models.document import Document
 from app.models.obligation import Obligation, ObligationStatus, ObligationType
 from app.schemas.llm_output import RegulatoryAnalysisResult
-from app.services.llm.client import OllamaClient
+from app.services.llm.client import LLMClient
 from app.services.market.embeddings import EmbeddingService
 from app.services.parsers.chunker import chunk_text
 from app.services.regulatory.deadline_extractor import extract_deadlines_from_text
@@ -17,7 +17,7 @@ PROMPT_PATH = Path("ml/prompts/regulatory_analysis.txt")
 
 
 class RegulatoryIntelligencePipeline:
-    def __init__(self, session: Session, llm_client: OllamaClient):
+    def __init__(self, session: Session, llm_client: LLMClient):
         self.session = session
         self.llm = llm_client
         self.embedding_service = EmbeddingService()

@@ -8,7 +8,7 @@ from app.models.entity import Entity, EntityMention, EntityType
 from app.models.risk_signal import RiskCategory, RiskSignal, Severity
 from app.models.sentiment import SentimentScore
 from app.schemas.llm_output import MarketAnalysisResult
-from app.services.llm.client import OllamaClient
+from app.services.llm.client import LLMClient
 from app.services.market.embeddings import EmbeddingService
 from app.services.parsers.chunker import chunk_text
 
@@ -18,7 +18,7 @@ PROMPT_PATH = Path("ml/prompts/market_analysis.txt")
 
 
 class MarketIntelligencePipeline:
-    def __init__(self, session: Session, llm_client: OllamaClient):
+    def __init__(self, session: Session, llm_client: LLMClient):
         self.session = session
         self.llm = llm_client
         self.embedding_service = EmbeddingService()

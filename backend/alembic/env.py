@@ -14,12 +14,13 @@ if config.config_file_name is not None:
 
 target_metadata = Base.metadata
 
-db_url = os.environ.get(
-    "DATABASE_URL_SYNC",
-    config.get_main_option("sqlalchemy.url"),
+db_url = (
+    os.environ.get("DATABASE_URL_SYNC")
+    or os.environ.get("DATABASE_URL")
+    or config.get_main_option("sqlalchemy.url")
 )
-if db_url and db_url.startswith("postgresql+asyncpg"):
-    db_url = db_url.replace("postgresql+asyncpg", "postgresql", 1)
+if db_url and "+asyncpg" in db_url:
+    db_url = db_url.replace("+asyncpg", "", 1)
 
 
 def run_migrations_offline() -> None:

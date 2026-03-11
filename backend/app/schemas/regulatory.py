@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -32,9 +33,9 @@ class RegulatoryChangeResponse(BaseModel):
     document_title: str | None = None
     previous_document_id: int | None
     change_summary: str
-    new_obligations: dict | None
-    removed_obligations: dict | None
-    modified_obligations: dict | None
+    new_obligations: Any | None
+    removed_obligations: Any | None
+    modified_obligations: Any | None
     created_at: datetime
 
     model_config = {"from_attributes": True}
@@ -42,6 +43,7 @@ class RegulatoryChangeResponse(BaseModel):
 
 class DeadlineEntry(BaseModel):
     obligation_id: int
+    document_id: int
     document_title: str
     obligation_text: str
     deadline: str

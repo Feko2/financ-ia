@@ -33,6 +33,7 @@ class SectorHeatmapEntry(BaseModel):
 
 class EntityMentionResponse(BaseModel):
     id: int
+    document_id: int
     entity_name: str
     entity_type: str
     document_title: str

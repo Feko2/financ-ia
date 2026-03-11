@@ -1,4 +1,5 @@
 from datetime import datetime
+from typing import Any
 
 from pydantic import BaseModel
 
@@ -43,3 +44,56 @@ class DocumentListResponse(BaseModel):
     total: int
     page: int
     page_size: int
+
+
+# --- Annotation schemas for the document viewer ---
+
+
+class AnnotationSentiment(BaseModel):
+    id: int
+    score: float
+    confidence: float
+    sector: str | None
+    key_phrases: list[str]
+    model_used: str
+
+    model_config = {"from_attributes": True}
+
+
+class AnnotationEntity(BaseModel):
+    id: int
+    entity_name: str
+    entity_type: str
+    sector: str | None
+    context_snippet: str
+    sentiment_score: float | None
+
+    model_config = {"from_attributes": True}
+
+
+class AnnotationRiskSignal(BaseModel):
+    id: int
+    text: str
+    category: str
+    severity: str
+
+    model_config = {"from_attributes": True}
+
+
+class AnnotationObligation(BaseModel):
+    id: int
+    text: str
+    obligation_type: str
+    affected_entity_type: str
+    deadline: str | None
+    frequency: str | None
+    severity: str
+
+    model_config = {"from_attributes": True}
+
+
+class DocumentAnnotations(BaseModel):
+    sentiments: list[AnnotationSentiment]
+    entities: list[AnnotationEntity]
+    risk_signals: list[AnnotationRiskSignal]
+    obligations: list[AnnotationObligation]

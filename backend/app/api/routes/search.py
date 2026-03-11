@@ -4,7 +4,7 @@ from fastapi import APIRouter
 
 from app.api.deps import DbSession
 from app.schemas.search import RAGRequest, RAGResponse, SearchRequest, SearchResponse, SearchResult
-from app.services.llm.client import OllamaClient
+from app.services.llm.client import LLMClient
 from app.services.market.embeddings import EmbeddingService
 
 RAG_PROMPT_PATH = Path("ml/prompts/rag_answer.txt")
@@ -36,7 +36,7 @@ async def ask_question(db: DbSession, request: RAGRequest):
     prompt_template = RAG_PROMPT_PATH.read_text()
     prompt = prompt_template.format(context=context, question=request.question)
 
-    llm = OllamaClient()
+    llm = LLMClient()
     answer = await llm.agenerate(prompt)
 
     return RAGResponse(

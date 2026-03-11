@@ -1,11 +1,24 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Sidebar } from "@/components/layout/sidebar";
+import { IBM_Plex_Serif, IBM_Plex_Sans, IBM_Plex_Mono } from "next/font/google";
+import { TopNav } from "@/components/layout/top-nav";
 import { Providers } from "@/components/layout/providers";
 import "./globals.css";
 
-const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
-const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
+const plexSerif = IBM_Plex_Serif({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+const plexMono = IBM_Plex_Mono({
+  variable: "--font-mono",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
 
 export const metadata: Metadata = {
   title: "Financ.ia — Mexican Fintech AI Platform",
@@ -15,12 +28,14 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className="dark">
-      <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased`}>
+      <body
+        className={`${plexSerif.variable} ${plexSans.variable} ${plexMono.variable} font-sans antialiased`}
+      >
         <Providers>
-          <div className="flex min-h-screen">
-            <Sidebar />
-            <main className="ml-64 flex-1">
-              <div className="mx-auto max-w-7xl px-6 py-8">{children}</div>
+          <div className="flex min-h-screen flex-col">
+            <TopNav />
+            <main className="flex-1">
+              <div className="mx-auto max-w-[1440px] px-4 py-4">{children}</div>
             </main>
           </div>
         </Providers>

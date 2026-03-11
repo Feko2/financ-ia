@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from app.models.document import Document
 from app.models.regulatory_change import RegulatoryChange
-from app.services.llm.client import OllamaClient
+from app.services.llm.client import LLMClient
 
 logger = logging.getLogger(__name__)
 
@@ -38,7 +38,7 @@ Write your summary in 3-5 sentences. Be specific about what changed."""
 
 
 class ChangeDetector:
-    def __init__(self, session: Session, llm_client: OllamaClient):
+    def __init__(self, session: Session, llm_client: LLMClient):
         self.session = session
         self.llm = llm_client
 

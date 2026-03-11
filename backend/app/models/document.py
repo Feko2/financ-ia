@@ -27,12 +27,20 @@ class ProcessingStatus(str, enum.Enum):
     FAILED = "failed"
 
 
+def _enum_values(enum_cls):
+    return [e.value for e in enum_cls]
+
+
 class Document(Base):
     __tablename__ = "documents"
 
     id: Mapped[int] = mapped_column(primary_key=True)
-    source: Mapped[DocumentSource] = mapped_column(Enum(DocumentSource), index=True)
-    module: Mapped[DocumentModule] = mapped_column(Enum(DocumentModule), index=True)
+    source: Mapped[DocumentSource] = mapped_column(
+        Enum(DocumentSource, values_callable=_enum_values), index=True
+    )
+    module: Mapped[DocumentModule] = mapped_column(
+        Enum(DocumentModule, values_callable=_enum_values), index=True
+    )
     doc_type: Mapped[str] = mapped_column(String(100))
     title: Mapped[str] = mapped_column(String(500))
     raw_text: Mapped[str] = mapped_column(Text)
@@ -40,7 +48,7 @@ class Document(Base):
     url: Mapped[str | None] = mapped_column(String(1000), nullable=True)
     publication_date: Mapped[datetime | None] = mapped_column(DateTime, nullable=True, index=True)
     processing_status: Mapped[ProcessingStatus] = mapped_column(
-        Enum(ProcessingStatus), default=ProcessingStatus.PENDING
+        Enum(ProcessingStatus, values_callable=_enum_values), default=ProcessingStatus.PENDING
     )
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
     updated_at: Mapped[datetime] = mapped_column(

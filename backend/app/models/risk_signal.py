@@ -30,8 +30,12 @@ class RiskSignal(Base):
     document_id: Mapped[int] = mapped_column(ForeignKey("documents.id", ondelete="CASCADE"), index=True)
     entity_id: Mapped[int | None] = mapped_column(ForeignKey("entities.id", ondelete="SET NULL"), nullable=True)
     text: Mapped[str] = mapped_column(Text)
-    category: Mapped[RiskCategory] = mapped_column(Enum(RiskCategory), index=True)
-    severity: Mapped[Severity] = mapped_column(Enum(Severity), index=True)
+    category: Mapped[RiskCategory] = mapped_column(
+        Enum(RiskCategory, values_callable=lambda e: [x.value for x in e]), index=True
+    )
+    severity: Mapped[Severity] = mapped_column(
+        Enum(Severity, values_callable=lambda e: [x.value for x in e]), index=True
+    )
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
     document: Mapped["Document"] = relationship(back_populates="risk_signals")  # noqa: F821

@@ -2,16 +2,28 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { useState } from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import Link from "next/link";
+import { BookOpen, ExternalLink } from "lucide-react";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { api } from "@/lib/api";
+import { cn } from "@/lib/utils";
 
 const statusVariant = (s: string) => {
   switch (s) {
-    case "completed": return "success" as const;
-    case "processing": return "warning" as const;
-    case "failed": return "danger" as const;
-    default: return "secondary" as const;
+    case "completed":
+      return "success" as const;
+    case "processing":
+      return "warning" as const;
+    case "failed":
+      return "danger" as const;
+    default:
+      return "secondary" as const;
   }
 };
 
@@ -23,58 +35,112 @@ export default function DocumentsPage() {
   });
 
   return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Documents</h1>
-        <p className="mt-1 text-muted-foreground">
-          All ingested documents from Banxico, CNBV, BMV, financial news, and DOF.
-        </p>
+    <div className="space-y-4">
+      <div className="flex items-end justify-between">
+        <div>
+          <h1 className="text-2xl font-bold tracking-tight font-headline">
+            Document Library
+          </h1>
+          <p className="text-xs text-muted-foreground mt-0.5">
+            All ingested documents from Banxico, CNBV, BMV, financial news, and
+            DOF.
+          </p>
+        </div>
+        {data && (
+          <span className="text-[10px] font-data text-muted-foreground">
+            {data.total} total
+          </span>
+        )}
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Document Library</CardTitle>
-          <CardDescription>
-            {data ? `${data.total} documents total` : "Loading..."}
-          </CardDescription>
+          <CardTitle className="flex items-center gap-2">
+            <BookOpen className="h-3.5 w-3.5" />
+            Documents
+          </CardTitle>
+          {data && (
+            <span className="text-[10px] font-data text-muted-foreground">
+              Page {data.page} of {Math.ceil(data.total / data.page_size)}
+            </span>
+          )}
         </CardHeader>
-        <CardContent>
+        <CardContent className="p-0">
           {data && data.items.length > 0 ? (
             <>
               <div className="overflow-x-auto">
-                <table className="w-full text-sm">
+                <table className="w-full text-xs">
                   <thead>
-                    <tr className="border-b text-left text-muted-foreground">
-                      <th className="pb-3 pr-4 font-medium">Title</th>
-                      <th className="pb-3 pr-4 font-medium">Source</th>
-                      <th className="pb-3 pr-4 font-medium">Module</th>
-                      <th className="pb-3 pr-4 font-medium">Status</th>
-                      <th className="pb-3 font-medium">Date</th>
+                    <tr className="border-b border-border text-left">
+                      <th className="px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Title
+                      </th>
+                      <th className="px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Source
+                      </th>
+                      <th className="px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Module
+                      </th>
+                      <th className="px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Status
+                      </th>
+                      <th className="px-4 py-2.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                        Date
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
                     {data.items.map((doc) => (
-                      <tr key={doc.id} className="hover:bg-muted/50">
-                        <td className="py-3 pr-4">
-                          <span className="font-medium">{doc.title}</span>
+                      <tr
+                        key={doc.id}
+                        className="hover:bg-muted/30 transition-colors"
+                      >
+                        <td className="px-4 py-2.5">
+                          <Link
+                            href={`/documents/${doc.id}`}
+                            className="font-medium text-foreground hover:text-primary hover:underline"
+                          >
+                            {doc.title}
+                          </Link>
                           {doc.summary && (
-                            <p className="mt-0.5 text-xs text-muted-foreground line-clamp-1">{doc.summary}</p>
+                            <p className="mt-0.5 text-[10px] text-muted-foreground line-clamp-1">
+                              {doc.summary}
+                            </p>
                           )}
                         </td>
-                        <td className="py-3 pr-4">
-                          <Badge variant="outline">{doc.source}</Badge>
+                        <td className="px-4 py-2.5">
+                          <Badge
+                            variant="outline"
+                            className="text-[10px] px-1.5 py-0"
+                          >
+                            {doc.source}
+                          </Badge>
                         </td>
-                        <td className="py-3 pr-4">
-                          <Badge variant="secondary">{doc.module}</Badge>
+                        <td className="px-4 py-2.5">
+                          <Badge
+                            variant="secondary"
+                            className="text-[10px] px-1.5 py-0"
+                          >
+                            {doc.module}
+                          </Badge>
                         </td>
-                        <td className="py-3 pr-4">
-                          <Badge variant={statusVariant(doc.processing_status)}>
+                        <td className="px-4 py-2.5">
+                          <Badge
+                            variant={statusVariant(doc.processing_status)}
+                            className="text-[10px] px-1.5 py-0"
+                          >
                             {doc.processing_status}
                           </Badge>
                         </td>
-                        <td className="py-3 text-muted-foreground">
+                        <td className="px-4 py-2.5 text-muted-foreground font-data">
                           {doc.publication_date
-                            ? new Date(doc.publication_date).toLocaleDateString()
+                            ? new Date(
+                                doc.publication_date
+                              ).toLocaleDateString("en-US", {
+                                month: "short",
+                                day: "numeric",
+                                year: "numeric",
+                              })
                             : "—"}
                         </td>
                       </tr>
@@ -84,21 +150,33 @@ export default function DocumentsPage() {
               </div>
 
               {data.total > data.page_size && (
-                <div className="mt-6 flex items-center justify-center gap-2">
+                <div className="flex items-center justify-center gap-2 border-t border-border py-2.5">
                   <button
                     onClick={() => setPage((p) => Math.max(1, p - 1))}
                     disabled={page === 1}
-                    className="rounded-lg border border-border px-3 py-1.5 text-sm hover:bg-muted disabled:opacity-50"
+                    className={cn(
+                      "rounded border border-border px-2.5 py-1 text-[10px] font-medium transition-colors",
+                      page === 1
+                        ? "opacity-40 cursor-not-allowed"
+                        : "hover:bg-muted"
+                    )}
                   >
-                    Previous
+                    Prev
                   </button>
-                  <span className="text-sm text-muted-foreground">
-                    Page {data.page} of {Math.ceil(data.total / data.page_size)}
+                  <span className="text-[10px] text-muted-foreground font-data">
+                    {data.page} / {Math.ceil(data.total / data.page_size)}
                   </span>
                   <button
                     onClick={() => setPage((p) => p + 1)}
-                    disabled={page >= Math.ceil(data.total / data.page_size)}
-                    className="rounded-lg border border-border px-3 py-1.5 text-sm hover:bg-muted disabled:opacity-50"
+                    disabled={
+                      page >= Math.ceil(data.total / data.page_size)
+                    }
+                    className={cn(
+                      "rounded border border-border px-2.5 py-1 text-[10px] font-medium transition-colors",
+                      page >= Math.ceil(data.total / data.page_size)
+                        ? "opacity-40 cursor-not-allowed"
+                        : "hover:bg-muted"
+                    )}
                   >
                     Next
                   </button>
@@ -106,7 +184,9 @@ export default function DocumentsPage() {
               )}
             </>
           ) : (
-            <p className="text-sm text-muted-foreground">No documents ingested yet.</p>
+            <p className="px-4 py-8 text-center text-xs text-muted-foreground">
+              No documents ingested yet.
+            </p>
           )}
         </CardContent>
       </Card>

@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import settings
 from app.models.document import Document, DocumentModule, ProcessingStatus
-from app.services.llm.client import OllamaClient
+from app.services.llm.client import LLMClient
 from app.services.market.pipeline import MarketIntelligencePipeline
 from app.services.regulatory.pipeline import RegulatoryIntelligencePipeline
 from app.workers.celery_app import celery_app
@@ -37,7 +37,7 @@ def process_document(self, document_id: int):
         )
         session.commit()
 
-        llm_client = OllamaClient()
+        llm_client = LLMClient()
 
         if doc.module == DocumentModule.MARKET:
             pipeline = MarketIntelligencePipeline(session, llm_client)

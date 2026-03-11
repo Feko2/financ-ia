@@ -19,6 +19,7 @@ export const api = {
       return fetchAPI<DocumentListResponse>(`/api/documents/${qs}`);
     },
     get: (id: number) => fetchAPI<DocumentDetail>(`/api/documents/${id}`),
+    annotations: (id: number) => fetchAPI<DocumentAnnotations>(`/api/documents/${id}/annotations`),
     create: (data: DocumentCreate) =>
       fetchAPI<DocumentResponse>("/api/documents/", { method: "POST", body: JSON.stringify(data) }),
   },
@@ -37,6 +38,8 @@ export const api = {
       const qs = params ? "?" + new URLSearchParams(params).toString() : "";
       return fetchAPI<RiskSignalResponse[]>(`/api/market/risks${qs}`);
     },
+    entityMentions: (entityId: number) =>
+      fetchAPI<EntityMentionResponse[]>(`/api/market/entities/${entityId}/mentions`),
   },
 
   regulatory: {
@@ -149,6 +152,17 @@ export interface EntitySummary {
   avg_sentiment: number | null;
 }
 
+export interface EntityMentionResponse {
+  id: number;
+  document_id: number;
+  entity_name: string;
+  entity_type: string;
+  document_title: string;
+  context_snippet: string;
+  sentiment_score: number | null;
+  created_at: string;
+}
+
 export interface RiskSignalResponse {
   id: number;
   document_id: number;
@@ -204,6 +218,7 @@ export interface RegulatoryChangeResponse {
 
 export interface DeadlineEntry {
   obligation_id: number;
+  document_id: number;
   document_title: string;
   obligation_text: string;
   deadline: string;
@@ -230,4 +245,48 @@ export interface RAGResponse {
   question: string;
   answer: string;
   sources: SearchResult[];
+}
+
+// --- Annotation types for document viewer ---
+
+export interface AnnotationSentiment {
+  id: number;
+  score: number;
+  confidence: number;
+  sector: string | null;
+  key_phrases: string[];
+  model_used: string;
+}
+
+export interface AnnotationEntity {
+  id: number;
+  entity_name: string;
+  entity_type: string;
+  sector: string | null;
+  context_snippet: string;
+  sentiment_score: number | null;
+}
+
+export interface AnnotationRiskSignal {
+  id: number;
+  text: string;
+  category: string;
+  severity: string;
+}
+
+export interface AnnotationObligation {
+  id: number;
+  text: string;
+  obligation_type: string;
+  affected_entity_type: string;
+  deadline: string | null;
+  frequency: string | null;
+  severity: string;
+}
+
+export interface DocumentAnnotations {
+  sentiments: AnnotationSentiment[];
+  entities: AnnotationEntity[];
+  risk_signals: AnnotationRiskSignal[];
+  obligations: AnnotationObligation[];
 }

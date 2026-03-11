@@ -1,9 +1,16 @@
 from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import func, select
+from sqlalchemy.orm import selectinload
 
 from app.api.deps import DbSession
 from app.models.document import Document, DocumentModule, DocumentSource, ProcessingStatus
+from app.models.entity import EntityMention
 from app.schemas.document import (
+    AnnotationEntity,
+    AnnotationObligation,
+    AnnotationRiskSignal,
+    AnnotationSentiment,
+    DocumentAnnotations,
     DocumentCreate,
     DocumentDetail,
     DocumentListResponse,
@@ -49,16 +56,99 @@ async def list_documents(
 
 @router.get("/{document_id}", response_model=DocumentDetail)
 async def get_document(db: DbSession, document_id: int):
-    doc = await db.get(Document, document_id)
+    stmt = (
+        select(Document)
+        .where(Document.id == document_id)
+        .options(
+            selectinload(Document.sentiment_scores),
+            selectinload(Document.entity_mentions),
+            selectinload(Document.risk_signals),
+            selectinload(Document.obligations),
+        )
+    )
+    result = await db.execute(stmt)
+    doc = result.scalar_one_or_none()
     if not doc:
         raise HTTPException(status_code=404, detail="Document not found")
 
     detail = DocumentDetail.model_validate(doc)
-    detail.sentiment_count = len(doc.sentiment_scores) if doc.sentiment_scores else 0
-    detail.risk_signal_count = len(doc.risk_signals) if doc.risk_signals else 0
-    detail.obligation_count = len(doc.obligations) if doc.obligations else 0
-    detail.entity_mention_count = len(doc.entity_mentions) if doc.entity_mentions else 0
+    detail.sentiment_count = len(doc.sentiment_scores)
+    detail.risk_signal_count = len(doc.risk_signals)
+    detail.obligation_count = len(doc.obligations)
+    detail.entity_mention_count = len(doc.entity_mentions)
     return detail
+
+
+@router.get("/{document_id}/annotations", response_model=DocumentAnnotations)
+async def get_document_annotations(db: DbSession, document_id: int):
+    stmt = (
+        select(Document)
+        .where(Document.id == document_id)
+        .options(
+            selectinload(Document.sentiment_scores),
+            selectinload(Document.entity_mentions).selectinload(EntityMention.entity),
+            selectinload(Document.risk_signals),
+            selectinload(Document.obligations),
+        )
+    )
+    result = await db.execute(stmt)
+    doc = result.scalar_one_or_none()
+    if not doc:
+        raise HTTPException(status_code=404, detail="Document not found")
+
+    sentiments = []
+    for s in doc.sentiment_scores:
+        raw_phrases = s.key_phrases or {}
+        phrases = raw_phrases.get("phrases", []) if isinstance(raw_phrases, dict) else []
+        sentiments.append(AnnotationSentiment(
+            id=s.id,
+            score=s.score,
+            confidence=s.confidence,
+            sector=s.sector,
+            key_phrases=phrases,
+            model_used=s.model_used,
+        ))
+
+    entities = []
+    for m in doc.entity_mentions:
+        entities.append(AnnotationEntity(
+            id=m.id,
+            entity_name=m.entity.name if m.entity else "Unknown",
+            entity_type=m.entity.entity_type.value if m.entity else "unknown",
+            sector=m.entity.sector if m.entity else None,
+            context_snippet=m.context_snippet,
+            sentiment_score=m.sentiment_score,
+        ))
+
+    risk_signals = [
+        AnnotationRiskSignal(
+            id=r.id,
+            text=r.text,
+            category=r.category.value,
+            severity=r.severity.value,
+        )
+        for r in doc.risk_signals
+    ]
+
+    obligations = [
+        AnnotationObligation(
+            id=o.id,
+            text=o.text,
+            obligation_type=o.obligation_type.value,
+            affected_entity_type=o.affected_entity_type,
+            deadline=o.deadline,
+            frequency=o.frequency,
+            severity=o.severity,
+        )
+        for o in doc.obligations
+    ]
+
+    return DocumentAnnotations(
+        sentiments=sentiments,
+        entities=entities,
+        risk_signals=risk_signals,
+        obligations=obligations,
+    )
 
 
 @router.post("/", response_model=DocumentResponse, status_code=201)

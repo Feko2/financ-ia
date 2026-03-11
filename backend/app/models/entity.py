@@ -20,7 +20,9 @@ class Entity(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(300), unique=True, index=True)
-    entity_type: Mapped[EntityType] = mapped_column(Enum(EntityType), index=True)
+    entity_type: Mapped[EntityType] = mapped_column(
+        Enum(EntityType, values_callable=lambda e: [x.value for x in e]), index=True
+    )
     aliases: Mapped[list[str] | None] = mapped_column(ARRAY(String), nullable=True)
     sector: Mapped[str | None] = mapped_column(String(100), nullable=True, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
